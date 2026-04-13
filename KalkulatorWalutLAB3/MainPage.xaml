@@ -3,6 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="KalkulatorWalutLAB3.MainPage">
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Aktualizuj kursy" Clicked="MenuAktualizuj_Clicked" />
+        <ToolbarItem Text="Adres źródła" Clicked="MenuAdres_Clicked" />
+    </ContentPage.ToolbarItems>
+
     <Page.Resources>
         <DataTemplate x:Key="SzablonWaluty">
             <Grid>
@@ -16,14 +21,13 @@
                             </VisualState>
                             <VisualState x:Name="Selected">
                                 <VisualState.Setters>
-                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Dark='#404060', Light='#CFE2FF'}"/>
+                                    <Setter Property="BackgroundColor"
+                                            Value="{AppThemeBinding Dark='#404060', Light='#CFE2FF'}"/>
                                 </VisualState.Setters>
                             </VisualState>
                         </VisualStateGroup>
                     </VisualStateGroupList>
                 </VisualStateManager.VisualStateGroups>
-
-
                 <HorizontalStackLayout Padding="5,5,5,0">
                     <Label Text="{Binding KodWaluty}"/>
                     <Label Text=" ➡️ "/>
@@ -32,15 +36,19 @@
             </Grid>
         </DataTemplate>
     </Page.Resources>
-    
-    
+
     <Grid Loaded="Grid_Loaded">
         <StackLayout>
             <Label Text="Kalkulator walut"
                    FontSize="Title"
                    FontFamily="Baskerville Old Face"
-                   Margin="10,10,10,20"
+                   Margin="10,10,10,5"
                    TextColor="SaddleBrown"/>
+
+            <Label x:Name="LblDataAktualizacji"
+                   FontSize="12"
+                   Margin="10,0,10,10"
+                   TextColor="Gray"/>
 
             <HorizontalStackLayout Margin="10">
                 <Label Text="Kwota: "
@@ -64,19 +72,28 @@
             <HorizontalStackLayout Margin="10,0,10,10">
                 <CollectionView SelectionMode="Single"
                                 Margin="5"
-                                HeightRequest="300"
+                                HeightRequest="280"
                                 x:Name="CVWalutaWejscie"
                                 ItemTemplate="{StaticResource SzablonWaluty}"
-                                SelectionChanged="CVWalutaWejscie_SelectionChanged"/>
-                
+                                SelectionChanged="CVWaluty_SelectionChanged"/>
+
                 <CollectionView SelectionMode="Single"
                                 Margin="5"
-                                HeightRequest="300"
+                                HeightRequest="280"
                                 x:Name="CVWalutaWyjscie"
                                 ItemTemplate="{StaticResource SzablonWaluty}"
-                                SelectionChanged="CVWalutaWejscie_SelectionChanged"/>
-                
+                                SelectionChanged="CVWaluty_SelectionChanged"/>
             </HorizontalStackLayout>
+
+            <HorizontalStackLayout Margin="10,5,10,10" Spacing="10">
+                <Button x:Name="btnOProgramie"
+                        Text="O programie"
+                        Clicked="btnOProgramie_Clicked"/>
+                <Button x:Name="btnPomoc"
+                        Text="Pomoc"
+                        Clicked="btnPomoc_Clicked"/>
+            </HorizontalStackLayout>
+
         </StackLayout>
     </Grid>
 </ContentPage>

@@ -1,13 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace KalkulatorWalutLAB3.Helpers
+﻿namespace KalkulatorWalutLAB3.Helpers
 {
-    class ApiNBP
+    public class ApiNBP
     {
-        public static string daneTabA = "https://static.nbp.pl/dane/kursy/xml/LastA.xml";
+        private const string PrefKeyUrl = "nbp_url";
+        private const string DefaultUrl = "https://static.nbp.pl/dane/kursy/xml/LastA.xml";
+
+        public static string DaneTabA
+        {
+            get => Preferences.Get(PrefKeyUrl, DefaultUrl);
+            set => Preferences.Set(PrefKeyUrl, value);
+        }
     }
 }

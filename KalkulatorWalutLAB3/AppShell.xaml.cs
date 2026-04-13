@@ -5,6 +5,8 @@
         public AppShell()
         {
             InitializeComponent();
+            Routing.RegisterRoute("OProgramiePage", typeof(OProgramiePage));
+            Routing.RegisterRoute("PomocPage", typeof(PomocPage));
         }
     }
 }

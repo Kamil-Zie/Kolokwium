@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KalkulatorWalutLAB3.PomocPage"
+             Title="Pomoc">
+
+    <StackLayout Padding="20" Spacing="15">
+
+        <Label x:Name="LblPowitanie"
+               FontSize="22"
+               TextColor="SaddleBrown"
+               HorizontalOptions="Center"/>
+
+        <BoxView HeightRequest="1" Color="LightGray"/>
+
+        <Label Text="Instrukcja obsługi"
+               FontAttributes="Bold"
+               FontSize="18"/>
+
+        <Label FontSize="14" Text=
+"1. Wpisz kwotę w polu 'Kwota'."/>
+        <Label FontSize="14" Text="
+2. Z lewej listy wybierz walutę źródłową."/>
+        <Label FontSize="14" Text="
+3. Z prawej listy wybierz walutę docelową."/>
+        <Label FontSize="14" Text="
+4. Wynik przeliczenia pojawi się automatycznie."/>
+        <Label FontSize="14" Text="
+5. Wybory walut są zapamiętywane między uruchomieniami."/>
+        <Label FontSize="14" Text="
+6. Użyj menu, aby ręcznie zaktualizować lub zmienić adres źródła danych."/>
+    </StackLayout>
+</ContentPage>
