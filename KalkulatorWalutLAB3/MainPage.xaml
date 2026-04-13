@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KalkulatorWalutLAB3.MainPage">
+
+    <Page.Resources>
+        <DataTemplate x:Key="SzablonWaluty">
+            <Grid>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup>
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Dark='#404060', Light='#CFE2FF'}"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+
+
+                <HorizontalStackLayout Padding="5,5,5,0">
+                    <Label Text="{Binding KodWaluty}"/>
+                    <Label Text=" ➡️ "/>
+                    <Label Text="{Binding KursSredni}"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    
+    
+    <Grid Loaded="Grid_Loaded">
+        <StackLayout>
+            <Label Text="Kalkulator walut"
+                   FontSize="Title"
+                   FontFamily="Baskerville Old Face"
+                   Margin="10,10,10,20"
+                   TextColor="SaddleBrown"/>
+
+            <HorizontalStackLayout Margin="10">
+                <Label Text="Kwota: "
+                       FontSize="20"
+                       VerticalOptions="Center"
+                       Margin="0,0,15,0"/>
+                <Entry WidthRequest="100"
+                       x:Name="EntryKwota"
+                       TextChanged="EntryKwota_TextChanged"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Margin="10,0,10,10">
+                <Label Text="Kwota przeliczona: "
+                       FontSize="20"
+                       Margin="0,0,15,0"/>
+                <Label Text="0"
+                       FontSize="20"
+                       x:Name="LblPrzeliczona"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Margin="10,0,10,10">
+                <CollectionView SelectionMode="Single"
+                                Margin="5"
+                                HeightRequest="300"
+                                x:Name="CVWalutaWejscie"
+                                ItemTemplate="{StaticResource SzablonWaluty}"
+                                SelectionChanged="CVWalutaWejscie_SelectionChanged"/>
+                
+                <CollectionView SelectionMode="Single"
+                                Margin="5"
+                                HeightRequest="300"
+                                x:Name="CVWalutaWyjscie"
+                                ItemTemplate="{StaticResource SzablonWaluty}"
+                                SelectionChanged="CVWalutaWejscie_SelectionChanged"/>
+                
+            </HorizontalStackLayout>
+        </StackLayout>
+    </Grid>
+</ContentPage>
