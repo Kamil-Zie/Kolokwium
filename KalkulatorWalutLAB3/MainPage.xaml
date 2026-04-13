@@ -57,7 +57,8 @@
                        Margin="0,0,15,0"/>
                 <Entry WidthRequest="100"
                        x:Name="EntryKwota"
-                       TextChanged="EntryKwota_TextChanged"/>
+                       TextChanged="EntryKwota_TextChanged"
+                       Keyboard="Numeric"/>
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Margin="10,0,10,10">
